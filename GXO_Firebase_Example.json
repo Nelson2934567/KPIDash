@@ -1,0 +1,48 @@
+{
+  "warehouseKpi": {
+    "period": "Example figures",
+    "currentWeek": "W4",
+    "current": {
+      "drinksOtif": 96.8,
+      "foodDot": 98.1,
+      "foodOtif": 97.4,
+      "stockLoss": 0.19,
+      "pickErrors": 928,
+      "pickVolume": 196161
+    },
+    "targets": {
+      "drinksOtif": 96.0,
+      "foodDot": 98.0,
+      "foodOtif": 97.0,
+      "stockLoss": 0.2,
+      "pickErrorRate": 0.5
+    },
+    "history": [
+      {
+        "label": "W1",
+        "drinksOtif": 96.1,
+        "stockLoss": 0.21,
+        "pickErrorRate": 0.52,
+        "foodDot": 97.9,
+        "foodOtif": 97.0
+      },
+      {
+        "label": "W2",
+        "drinksOtif": 96.5,
+        "stockLoss": 0.2,
+        "pickErrorRate": 0.5,
+        "foodDot": 98.0,
+        "foodOtif": 97.1
+      },
+      {
+        "label": "W3",
+        "drinksOtif": 96.6,
+        "stockLoss": 0.19,
+        "pickErrorRate": 0.48,
+        "foodDot": 98.0,
+        "foodOtif": 97.3
+      }
+    ],
+    "keyMessages": []
+  }
+}
