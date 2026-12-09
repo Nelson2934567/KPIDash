@@ -14,7 +14,10 @@
 /* Keep the reference board unobstructed until a user elects to sign in. */
 .auth-box .preview-link{display:block;text-align:center;margin-top:14px;color:#444;font-size:14px}.footer button[hidden]{display:none}
 </style>
-<link rel="stylesheet" href="/tv-v2.css"></head>
+<style>
+.board .extra-main{padding:1.1cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.05cqw;min-height:0}.extra-main[hidden],.main[hidden]{display:none!important}.extra-card{background:#202329;border-radius:.55cqw;color:white;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.15cqw;border:1px solid #373b40;min-width:0}.extra-card h2{font-size:1.9cqw;margin:0;line-height:1.1;min-height:2.5em}.extra-card .extra-value{font-size:3.7cqw;font-weight:800;letter-spacing:-.08cqw;background:#59616a;border-radius:.35cqw;padding:.5cqw;white-space:nowrap;text-align:center}.extra-card .extra-value.good{background:#207a37}.extra-card .extra-value.bad{background:#b72d32}.extra-card .extra-target{font-size:1.35cqw;font-weight:700;color:#e0e2e4}.footer #publishedLabel{max-width:20%;overflow:hidden;text-overflow:ellipsis}.tv-mode .footer button,.tv-mode #countdown,.tv-mode #lastUpdated{display:none!important}.tv-mode .screen{padding:0}.tv-mode .board{width:min(100vw,177.78vh);max-width:none}.tv-mode .footer{font-size:1.12cqw}.tv-mode .footer #publishedLabel{max-width:45%}.board #trendHead th:not(:first-child){white-space:normal;overflow-wrap:anywhere;font-size:1.05cqw}.message{white-space:pre-wrap}.footer #switchBtn{white-space:nowrap}
+
+</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <symbol id="i-drinks" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M8 8h8v8l4 9v31H4V25l4-9zM8 12h8M28 3h8v11l5 12v30H23V26l5-12zM28 8h8M48 13h8v8l4 9v26H44V30l4-9zM48 18h8"/></g></symbol>
@@ -36,7 +39,42 @@
 <section class="extra-main" id="extraMain" hidden></section><footer class="footer"><div class="status" id="status" data-state="loading" role="status"><span class="status-dot"></span><span id="statusText">Starting dashboard…</span></div><span id="periodLabel"></span><span class="footer-spacer"></span><span id="publishedLabel">Published: —</span><span id="lastUpdated">Last synced: —</span><span id="countdown">Refresh: 30s</span><button id="liveBtn" type="button" hidden>Return to live</button><button id="refreshBtn" type="button">Refresh</button><button id="signOutBtn" type="button" hidden>Sign out</button><button id="switchBtn" type="button">More KPIs</button><button id="fullBtn" type="button"><svg aria-hidden="true"><use href="#i-full"/></svg>Full screen</button></footer>
 </main></div>
 <div class="auth-overlay" id="authOverlay" hidden><form class="auth-box" id="authForm"><h2>Dashboard sign-in</h2><p>Sign in with the Firebase account authorised to view this board.</p><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><p id="authError" class="auth-error" role="alert"></p><button id="authSubmit" type="submit">Sign in</button><a class="preview-link" href="?demo=1">View example board (no login)</a></form></div>
-<script src="/kpi-common.js"></script><script>
+<script>
+(function(){
+ const show = function(message){
+  const label=document.getElementById('statusText');
+  if(label) label.textContent='Startup failed';
+  const status=document.getElementById('status');
+  if(status) status.dataset.state='error';
+  let el=document.getElementById('startupFailure');
+  if(!el){el=document.createElement('div');el.id='startupFailure';el.setAttribute('role','alert');el.style.cssText='position:fixed;top:12px;left:12px;right:12px;z-index:99999;background:#fff3f0;color:#8b2418;padding:15px;border:2px solid #e85d32;font:16px Arial,sans-serif;border-radius:8px;';document.body.append(el);}
+  el.textContent=message+' ';const retry=document.createElement('button');retry.textContent='Reload dashboard';retry.onclick=()=>location.reload();el.append(retry);
+ };
+ window.addEventListener('error',e=>{if(e instanceof ErrorEvent)show('Dashboard error: '+(e.message||'Script could not start'));});
+ window.addEventListener('unhandledrejection',e=>show('Dashboard error: '+(e.reason?.message||'Unexpected startup error')));
+ setTimeout(()=>{const label=document.getElementById('statusText');if(label&&/^(Starting|Connecting|Loading)/i.test(label.textContent))show('Dashboard startup timed out. Check your internet connection and Firebase access, then reload.');},25000);
+})();
+</script>
+<script>
+/* Shared KPI helpers, no third-party dependencies. */
+const KPI2=(()=>{
+ const extra=[['safety','Safety: days without LTI','days',true,0],['productivity','Productivity: cases per hour','cases/h',true,1],['absence','Absence','%',false,2],['labour','Labour: actual hours','h',false,1],['damage','Damaged stock value','£',false,2],['overtime','Overtime hours','h',false,1],['training','Training compliance','%',true,1],['cost','Cost per case','£',false,2]];
+ const core=[['drinksOtif','Drinks OTIF','%',true,1],['stockLoss','Stock loss','%',false,2],['pickErrorRate','Pick error','%',false,2],['foodDot','Food DOT','%',true,1],['foodOtif','Food OTIF','%',true,1]];
+ const arr=v=>Array.isArray(v)?v.filter(x=>x!=null):v&&typeof v==='object'?Object.keys(v).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(k=>v[k]).filter(x=>x!=null):[];
+ const n=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?null:Number(x);
+ const day=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+ function iso(date){const d=new Date(date+'T00:00:00Z');if(!Number.isFinite(+d))return null;const mon=new Date(d);mon.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);const thu=new Date(mon);thu.setUTCDate(mon.getUTCDate()+3);const year=thu.getUTCFullYear();const week=Math.ceil((((thu-Date.UTC(year,0,1))/86400000)+1)/7);return {date:mon.toISOString().slice(0,10),label:year+'-W'+String(week).padStart(2,'0')};}
+ function next(date){const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return iso(d.toISOString().slice(0,10));}
+ function messages(d,now=day()){const base=typeof d.keyMessages==='string'?d.keyMessages.split(/\r?\n/):arr(d.keyMessages);return [...base,...arr(d.scheduled).filter(x=>x?.text&&(!x.start||x.start<=now)&&(!x.end||x.end>=now))].map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim());}
+ const rate=c=>{const e=n(c?.pickErrors),v=n(c?.pickVolume);return e!==null&&v>0&&e<=v?e/v*100:n(c?.pickErrorRate);};
+ function fmt(v,m){v=n(v);return v===null?'—':(m[2]==='£'?'£':'')+v.toLocaleString('en-GB',{minimumFractionDigits:m[4],maximumFractionDigits:m[4]})+(m[2]==='£'?'':m[2]==='%'?'%':' '+m[2]);}
+ function projection(d){return Object.fromEntries(['current','targets','history','currentWeek','period','weekStart','keyMessages','scheduled','extra','extraTargets','updatedAt'].filter(k=>d[k]!==undefined).map(k=>[k,k==='history'?arr(d[k]).slice(-3).map(h=>Object.fromEntries(['label','drinksOtif','stockLoss','pickErrorRate','foodDot','foodOtif','pickErrors','pickVolume'].filter(x=>h[x]!=null).map(x=>[x,h[x]]))):d[k]]));}
+ function snapshot(d){return Object.fromEntries(Object.entries(d||{}).filter(([k])=>!['audit','backups','display','updatedAt','updatedBy','updatedEmail'].includes(k)));}
+ function changes(a,b){let out=[];function visit(x,y,path){if(JSON.stringify(x??null)===JSON.stringify(y??null))return;if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){for(const k of new Set([...Object.keys(x),...Object.keys(y)]))visit(x[k],y[k],path?path+'.'+k:k);}else out.push({field:path,before:x??null,after:y??null});}visit(a||{},b||{},'');return out;}
+ return {extra,core,arr,n,day,iso,next,messages,rate,fmt,projection,snapshot,changes};
+})();
+
+</script><script>
 'use strict';
 // ================= FIREBASE SETUP =================
 // Paste the database URL from Firebase Console > Realtime Database.
@@ -130,6 +168,6 @@ function renderScheduled(d){const root=$('messages');root.replaceChildren();for(
 async function heartbeat(user,g){if(!user||g!==authGeneration||demoMode)return;try{const u=new URL('/tvPresence/'+encodeURIComponent(user.uid)+'/'+encodeURIComponent(deviceId)+'.json',CONFIG.databaseURL);u.searchParams.set('auth',await user.getIdToken());if(g!==authGeneration)return;const r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:screenName,lastSeen:{'.sv':'timestamp'}}),signal:AbortSignal.timeout(8000),referrerPolicy:'no-referrer'});if(!r.ok)console.warn('Screen heartbeat unavailable; check V2 presence rules');}catch(e){console.warn('Screen heartbeat unavailable');}}
 function initTV(){if(tvMode)document.body.classList.add('tv-mode');$('switchBtn').onclick=()=>showSecond(!second);if(params.get('page')==='extra')showSecond(true);setInterval(()=>{if(ready&&params.get('rotate')!=='0'&&Object.keys(boardData.extra||{}).length)showSecond(!second);},30000);setInterval(()=>renderScheduled(boardData),10000);document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key.toLowerCase()==='t'){document.body.classList.toggle('tv-mode');}if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='n')showSecond(!second);});}
 
-initTV();start();
+initTV();start().catch(e=>status('error','Startup failed: '+errorMessage(e)));
 </script>
 </body></html>
