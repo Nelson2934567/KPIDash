@@ -3,26 +3,271 @@
     ".read": false,
     ".write": false,
     "warehouseKpi": {
-      ".read": "auth != null && (auth.uid === 'REPLACE_MANAGER_UID' || auth.uid === 'REPLACE_TV_VIEWER_UID')",
+      ".read": "auth != null && auth.uid === 'REPLACE_MANAGER_UID'",
       ".write": "auth != null && auth.uid === 'REPLACE_MANAGER_UID' && newData.exists()",
-      ".validate": "newData.hasChildren(['current', 'targets', 'currentWeek'])",
+      ".validate": "newData.hasChildren(['current', 'targets', 'currentWeek', 'display'])",
       "current": {
         ".validate": "newData.hasChildren(['drinksOtif', 'foodDot', 'foodOtif', 'stockLoss', 'pickErrors', 'pickVolume']) && newData.child('pickErrors').val() <= newData.child('pickVolume').val()",
-        "drinksOtif": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-        "foodDot": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-        "foodOtif": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-        "stockLoss": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-        "pickErrors": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991" },
-        "pickVolume": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991" }
+        "drinksOtif": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "foodDot": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "foodOtif": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "stockLoss": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "pickErrors": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991"
+        },
+        "pickVolume": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991"
+        }
       },
       "targets": {
         ".validate": "newData.hasChildren(['drinksOtif', 'foodDot', 'foodOtif', 'stockLoss', 'pickErrorRate'])",
-        "$metric": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" }
+        "$metric": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        }
       },
-      "currentWeek": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
-      "period": { ".validate": "newData.isString() && newData.val().length <= 70" },
-      "updatedBy": { ".validate": "newData.isString() && newData.val() === auth.uid" },
-      "updatedAt": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      "currentWeek": {
+        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+      },
+      "period": {
+        ".validate": "newData.isString() && newData.val().length <= 70"
+      },
+      "updatedBy": {
+        ".validate": "newData.isString() && newData.val() === auth.uid"
+      },
+      "updatedAt": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now"
+      },
+      "extra": {
+        "safety": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+        },
+        "productivity": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "absence": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "labour": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "damage": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "overtime": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "training": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "cost": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "extraTargets": {
+        "safety": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+        },
+        "productivity": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "absence": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "labour": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "damage": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "overtime": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "training": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "cost": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "scheduled": {
+        "$i": {
+          ".validate": "newData.hasChild('text')",
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "start": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "end": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "display": {
+        ".read": "auth != null && (auth.uid === 'REPLACE_MANAGER_UID' || auth.uid === 'REPLACE_TV_VIEWER_UID')",
+        ".validate": "newData.hasChildren(['current', 'targets', 'currentWeek'])",
+        "current": {
+          ".validate": "newData.hasChildren(['drinksOtif', 'foodDot', 'foodOtif', 'stockLoss', 'pickErrors', 'pickVolume']) && newData.child('pickErrors').val() <= newData.child('pickVolume').val()",
+          "drinksOtif": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "foodDot": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "foodOtif": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "stockLoss": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "pickErrors": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991"
+          },
+          "pickVolume": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 9007199254740991"
+          }
+        },
+        "targets": {
+          ".validate": "newData.hasChildren(['drinksOtif', 'foodDot', 'foodOtif', 'stockLoss', 'pickErrorRate'])",
+          "$metric": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          }
+        },
+        "currentWeek": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "period": {
+          ".validate": "newData.isString() && newData.val().length <= 70"
+        },
+        "extra": {
+          "safety": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+          },
+          "productivity": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "absence": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "labour": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "damage": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "overtime": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "training": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "cost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "extraTargets": {
+          "safety": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+          },
+          "productivity": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "absence": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "labour": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "damage": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "overtime": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "training": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "cost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "scheduled": {
+          "$i": {
+            ".validate": "newData.hasChild('text')",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+            },
+            "start": {
+              ".validate": "newData.isString() && newData.val().length <= 10"
+            },
+            "end": {
+              ".validate": "newData.isString() && newData.val().length <= 10"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now"
+        },
+        "audit": {
+          ".validate": false
+        },
+        "backups": {
+          ".validate": false
+        },
+        "actions": {
+          ".validate": false
+        },
+        "updatedBy": {
+          ".validate": false
+        },
+        "updatedEmail": {
+          ".validate": false
+        }
+      }
+    },
+    "tvPresence": {
+      ".read": "auth != null && auth.uid === 'REPLACE_MANAGER_UID'",
+      "$uid": {
+        "$device": {
+          ".write": "auth != null && auth.uid === 'REPLACE_TV_VIEWER_UID' && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['name', 'lastSeen'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "lastSeen": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
