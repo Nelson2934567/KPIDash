@@ -4,7 +4,7 @@
 .full-preview{margin:0 0 20px}.full-preview .panel-head{flex-wrap:wrap;gap:8px}.full-preview iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#16191d}.preview-note{font-size:12px;color:var(--muted);padding:9px 14px;margin:0}.demo-link{display:block;margin-top:15px;font-size:13px}.summary{display:none}.history-panel{margin-bottom:25px}</style><style>
 .v2-nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.v2-nav a{padding:9px 12px;background:white;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold}.v2-section{margin:18px 0;scroll-margin-top:16px}.v2-table{border-collapse:collapse;width:100%;font-size:13px}.v2-table th,.v2-table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.v2-table th{color:var(--muted);background:#f6f7f9;font-size:11px;text-transform:uppercase}.v2-table input,.v2-table select,.v2-input{font:inherit;min-width:0;width:100%;border:1px solid #cbd1d7;padding:8px;border-radius:6px;background:white}.v2-table button{padding:7px;font-size:12px}.v2-scroll{overflow:auto}.v2-table.edit{min-width:690px}.v2-flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.v2-flex select{width:auto}.v2-good{color:var(--green);font-weight:bold}.v2-bad{color:var(--red);font-weight:bold}.v2-muted{color:var(--muted);font-size:12px}.v2-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.v2-cards>div{border:1px solid var(--line);border-top:3px solid var(--orange);padding:12px;border-radius:7px}.v2-cards strong{display:block;font-size:24px;margin:8px 0}.v2-chart{width:100%;height:280px;display:block;background:#f8f9fa;border-radius:8px;margin:14px 0}.v2-detail{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px;background:#f5f6f7;padding:10px}.v2-table summary{cursor:pointer}.v2-table td:first-child{white-space:normal}.v2-note{margin:8px 0 12px}.v2-section h2{scroll-margin-top:16px}@media(max-width:700px){.v2-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-nav[aria-label="Reporting mode"]{margin:12px 0;display:flex;gap:10px}nav[aria-label="Reporting mode"] a{padding:12px 18px;border:1px solid #c6c9ce;border-radius:6px;font-weight:bold;text-decoration:none;background:white;color:#222}nav[aria-label="Reporting mode"] a[aria-current="page"]{background:var(--orange);color:white;border-color:var(--orange)}</style><style>.tvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}.tvgrid>div{border:1px solid #dce0e4;border-radius:10px;padding:16px}.tvgrid h3{margin:0 0 12px}.tvgrid label{display:block;font-weight:600;margin:10px 0}.tvgrid input,.tvgrid textarea,#screenRows select{display:block;width:100%;padding:9px;border:1px solid #bec5ce;border-radius:6px;margin-top:5px;font:inherit}.tvgrid .v2-flex label{flex:1;min-width:72px}.tvgrid button,#screenRows button{margin:4px 5px 4px 0}#tvFeedback{font-weight:700;color:#8f3805}#screenRows select{min-width:140px}</style></head><body>
+nav[aria-label="Reporting mode"]{margin:12px 0;display:flex;gap:10px}nav[aria-label="Reporting mode"] a{padding:12px 18px;border:1px solid #c6c9ce;border-radius:6px;font-weight:bold;text-decoration:none;background:white;color:#222}nav[aria-label="Reporting mode"] a[aria-current="page"]{background:var(--orange);color:white;border-color:var(--orange)}</style><style>.tvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}.tvgrid>div{border:1px solid #dce0e4;border-radius:10px;padding:16px}.tvgrid h3{margin:0 0 12px}.tvgrid label{display:block;font-weight:600;margin:10px 0}.tvgrid input,.tvgrid textarea,#screenRows select{display:block;width:100%;padding:9px;border:1px solid #bec5ce;border-radius:6px;margin-top:5px;font:inherit}.tvgrid .v2-flex label{flex:1;min-width:72px}.tvgrid button,#screenRows button{margin:4px 5px 4px 0}#tvFeedback{font-weight:700;color:#8f3805}#screenRows select{min-width:140px}</style><style>#dailySwitch{display:flex;align-items:center;gap:10px;border:0;background:#f0f2f4;color:#202329;padding:12px 14px;font-size:15px}#dailySwitch span{width:40px;height:23px;background:#68717b;border-radius:16px;padding:3px}#dailySwitch span:after{content:"";display:block;height:17px;width:17px;border-radius:50%;background:white}#dailySwitch[aria-checked=true] span{background:#207a37}#dailySwitch[aria-checked=true] span:after{transform:translateX(17px)}#screenRows .removeTV{color:#ab252a;border-color:#daacac}#removedPanel{margin-top:18px}#removedPanel summary{cursor:pointer;font-weight:bold}#screenRows td:nth-child(2){overflow-wrap:anywhere;min-width:145px;max-width:240px}</style></head><body>
 <header><div class="logo">GXO</div><div class="slash"></div><div><strong>Operations KPI Control Centre</strong><small>MANAGER WORKSPACE</small></div><div class="header-right"><div class="status" id="status" data-state="demo"><span class="dot"></span><span id="statusText">Starting…</span></div><a href="/" target="_blank" rel="noopener">Open TV board ↗</a><button class="small" id="logout" hidden>Sign out</button></div></header>
 <main><section id="login" class="login" hidden><div class="eyebrow">Restricted access</div><h1>Manager sign in</h1><p>Use your authorised Firebase account to access operations KPI data.</p><form id="loginForm"><div class="field"><label for="email">Email address</label><input type="email" id="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" id="signIn">Sign in</button></form><a class="demo-link" href="?demo=1">Try the complete manager panel with example data</a><div class="notice error" id="loginError" role="alert" hidden></div></section>
 <section id="workspace" hidden><div class="intro"><div><div class="eyebrow">Operations / Performance</div><h1>Manage weekly operations KPIs</h1><p>Edit the figures, check the preview and publish to the operations display.</p></div><div class="actions"><a id="backLive" href="/admin" hidden>Return to live</a><button id="reload">Reload published data</button><button id="export">Export JSON</button></div></div><nav class="v2-nav" aria-label="Reporting mode"><a id="weeklyMode" href="/admin.html" aria-current="page">Weekly KPI editor</a><a id="dailyMode" href="/daily-admin.html" >Daily KPI editor</a></nav><div class="notice" id="modeNote"></div><div class="notice" id="feedback" role="status" aria-live="polite" hidden></div><div class="summary" id="summary" aria-label="Draft KPI preview"></div><section class="panel full-preview"><div class="panel-head"><h2>Live draft preview / Full operations KPI board</h2><small>Updates as you type • Not published</small></div><iframe id="boardPreview" title="Complete operations KPI board preview" sandbox="allow-scripts"></iframe><p class="preview-note">This is the exact TV layout, including target differences, pick errors and volume, four-week trend and key messages.</p></section>
@@ -21,7 +21,7 @@ nav[aria-label="Reporting mode"]{margin:12px 0;display:flex;gap:10px}nav[aria-la
 <div class="panel-body">
 <p>These controls apply to both reporting periods. They save separately from your KPI draft. TVs check for changes every five seconds.</p>
 <div class="tvgrid">
-<div><h3>Rotation timings</h3><p>Empty boards are skipped automatically. Set each duration in seconds.</p>
+<div><h3>Rotation timings</h3><button type="button" id="dailySwitch" role="switch" aria-checked="true" aria-label="Show daily KPIs on TVs"><span></span>Daily KPIs <b id="dailyState">On</b></button><p>Applies to all screens, including pinned daily views. Daily results stay saved.</p><p>Empty boards are skipped automatically. Set each duration in seconds.</p>
 <div class="v2-flex"><label>Weekly<input id="secweekly" type="number" min="5" max="600" value="30"></label><label>Daily<input id="secdaily" type="number" min="5" max="600" value="30"></label><label>Spotlight<input id="secspot" type="number" min="5" max="600" value="15"></label></div>
 <button type="button" id="saveTimes">Save timings</button></div>
 <div><h3>Recognition spotlight</h3><label>Colleague or team<input maxlength="50" id="spotName"></label><label>Reason for recognition<textarea maxlength="180" id="spotReason" rows="3"></textarea></label><label>Show through (optional)<input type="date" id="spotEnd"></label>
@@ -30,7 +30,8 @@ nav[aria-label="Reporting mode"]{margin:12px 0;display:flex;gap:10px}nav[aria-la
 <button type="button" id="sendAlert" class="primary">Show on all TVs</button> <button type="button" id="stopAlert">End now</button><p id="alertStatus"></p></div></div>
 <p id="tvFeedback" role="status"></p>
 <h3>Registered screens</h3><p>Give each TV its own name, for example <a href="/?tv=1&amp;screen=Operations%20TV%201" target="_blank" rel="noopener">Operations TV 1</a>. Online means seen within 90 seconds. A pinned view falls back to rotation if unavailable.</p>
-<p id="screenStatus"></p><div class="v2-scroll"><table class="v2-table"><thead><tr><th>Screen</th><th>Connection</th><th>Last reported view</th><th>Last seen</th><th>Display mode</th><th>Remote control</th></tr></thead><tbody id="screenRows"></tbody></table></div>
+<p id="screenStatus"></p><div class="v2-scroll"><table class="v2-table"><thead><tr><th>Screen</th><th>Signed in as</th><th>Connection</th><th>Last reported view</th><th>Last seen</th><th>Display mode</th><th>Remote control</th></tr></thead><tbody id="screenRows"></tbody></table></div>
+<details id="removedPanel" hidden><summary id="removedCount">Removed TVs</summary><div class="v2-scroll"><table class="v2-table"><thead><tr><th>Screen</th><th>Last login</th><th>Manage</th></tr></thead><tbody id="removedRows"></tbody></table></div></details>
 </div></section>
 </fieldset>
 <div class="footer"><div class="footer-inner"><div><strong id="dirtyText">No unpublished changes</strong><small id="lastPublished">Last published: unknown</small></div><div class="actions"><button id="discard">Discard edits</button><button id="publish" form="editor" class="primary" type="submit">Publish to TV board</button></div></div></div></section></main>
@@ -183,8 +184,19 @@ function exportReport(){const d=draft(),rows=[['Week',...ALL.flatMap(m=>[m[1]+' 
 const tvLabels={auto:'Auto rotation',weekly:'Weekly',daily:'Daily',spot:'Recognition',weeklyExtra:'Weekly extra',dailyExtra:'Daily extra'};
 let tvSettings={},tvBusy=false,tvDirty=false;
 const tvNote=m=>$('tvFeedback').textContent=m;
+function syncDaily(){
+ const on=tvSettings.dailyEnabled!==false;
+ $('dailySwitch').setAttribute('aria-checked',String(on));$('dailyState').textContent=on?'On':'Off';$('secdaily').disabled=!on;
+}
+function loginName(group,uid){
+ const n=Number(group._login0?.name?.split('|')[0]);
+ if(!Number.isInteger(n)||n<1||n>8)return 'UID '+uid;
+ let email='';
+ for(let i=0;i<n;i++){const v=group['_login'+i]?.name;if(typeof v!=='string'||!v.startsWith(n+'|'))return 'UID '+uid;email+=v.slice(v.indexOf('|')+1);}
+ return email||'UID '+uid;
+}
 function showSettings(){
- tvSettings=clone(rootState?.display?.tv||{});tvDirty=false;
+ tvSettings=clone(rootState?.display?.tv||{});tvDirty=false;syncDaily();
  for(const k of ['weekly','daily','spot'])inputValue('sec'+k,tvSettings.times?.[k]||(k==='spot'?15:30));
  inputValue('spotName',tvSettings.spot?.name);inputValue('spotReason',tvSettings.spot?.reason);inputValue('spotEnd',tvSettings.spot?.end);
  inputValue('alertText',tvSettings.alert?.text);alertStatus();
@@ -215,14 +227,15 @@ async function saveTV(change,message){
  etag=fresh.etag;
  }else{rootState={display:{tv:cfg}};}
  tvSettings=cfg;alertStatus();tvNote((demo?'Demo only · ':'')+message);void loadScreens();
- }catch(e){if(g===generation)tvNote(errorText(e));}finally{tvBusy=false;busy=false;lock();}
+ }catch(e){if(g===generation)tvNote(errorText(e));}finally{tvBusy=false;busy=false;syncDaily();lock();}
 }
 function deviceChange(key,changes,msg){return saveTV(c=>{c.devices??={};c.devices[key]={...c.devices[key],...changes};},msg);}
 function initControl(){
+ $('dailySwitch').onclick=()=>{const on=tvSettings.dailyEnabled===false;saveTV(c=>c.dailyEnabled=on,on?'Daily KPIs enabled.':'Daily KPIs disabled on all TVs.');};
  const panel=$('screenSection');$('tvFields').addEventListener('input',()=>{tvDirty=true;});
  panel.addEventListener('input',e=>e.stopPropagation());panel.addEventListener('change',e=>e.stopPropagation());
  panel.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault();});
- $('saveTimes').onclick=()=>{const times={};for(const k of ['weekly','daily','spot']){const n=Number($('sec'+k).value);if(!Number.isInteger(n)||n<5||n>600)return tvNote('Enter whole seconds between 5 and 600.');times[k]=n;}saveTV(c=>c.times=times,'Rotation timings saved.');};
+ $('saveTimes').onclick=()=>{const times={};for(const k of ['weekly','daily','spot']){const n=k==='daily'&&tvSettings.dailyEnabled===false?(tvSettings.times?.daily||30):Number($('sec'+k).value);if(!Number.isInteger(n)||n<5||n>600)return tvNote('Enter whole seconds between 5 and 600.');times[k]=n;}saveTV(c=>c.times=times,'Rotation timings saved.');};
  $('saveSpot').onclick=()=>{const name=$('spotName').value.trim(),reason=$('spotReason').value.trim(),end=$('spotEnd').value;
  if(!name||!reason||end&&end<KPI2.day())return tvNote('Enter a name and reason, and use today or a future expiry date.');
  saveTV(c=>c.spot={name,reason,end},'Spotlight published to rotating TVs.');};
@@ -236,23 +249,39 @@ async function loadScreens(){
  if(!loaded&&!demo)return;
  const out=$('screenRows'),g=generation;
  try{
- let data={demo:{sample:{name:'Example TV · Weekly',lastSeen:Date.now()}}};
+ let data={demo:{_login0:{name:'1|operations@example.com'},sample:{name:'Example TV · Weekly',lastSeen:Date.now()}}};
  if(!demo){const u=new URL('/tvPresence.json',CONFIG.databaseURL);u.searchParams.set('auth',await auth.currentUser.getIdToken());const r=await fetch(u,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Unable to read TV presence. Check your existing manager permissions.');data=await r.json();}
  if(g!==generation||out.contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;
  const previous=new Map([...out.querySelectorAll('select')].filter(x=>x.dataset.edited).map(x=>[x.dataset.device,x.value]));
- out.replaceChildren();let total=0;
- for(const group of Object.values(data||{}))for(const [id,d] of Object.entries(group||{})){
+ out.replaceChildren();$('removedRows').replaceChildren();let total=0,removed=0;
+ const latest=new Map();
+ for(const [uid,group] of Object.entries(data||{}))for(const [id,d] of Object.entries(group||{})){
+ if(id.startsWith('_login')||!d?.lastSeen)continue;
+ if(!latest.has(id)||latest.get(id).d.lastSeen<d.lastSeen)latest.set(id,{uid,group,d});
+ }
+ for(const [id,{uid,group,d}] of latest){
  if(!d?.lastSeen)continue;
  const key='d'+id.replace(/[^a-z0-9_-]/gi,''),tr=el('tr'),online=Date.now()-d.lastSeen<90000;
- const match=String(d.name||'Unnamed').match(/^(.*) · (Weekly|Daily|Weekly extra|Daily extra|Recognition|Announcement|Waiting)$/);
- td(tr,match?.[1]||d.name);td(tr,online?'Online':'Offline').className=online?'v2-good':'v2-bad';td(tr,match?.[2]||'Unknown');td(tr,new Date(d.lastSeen).toLocaleString('en-GB'));
+ const match=String(d.name||'Unnamed').match(/^(.*) · (Weekly|Daily|Weekly extra|Daily extra|Recognition|Announcement|Waiting|Removed)$/);
+ const name=match?.[1]||d.name||'Unnamed screen',login=loginName(group,uid);
+ td(tr,name);td(tr,login).title='Firebase UID: '+uid;
+ if(tvSettings.devices?.[key]?.removed){
+ td(tr,btn('Restore',()=>deviceChange(key,{removed:false,mode:'auto',refresh:null},'TV restored to automatic rotation.')));
+ $('removedRows').append(tr);removed++;continue;
+ }
+ td(tr,online?'Online':'Offline').className=online?'v2-good':'v2-bad';td(tr,match?.[2]||'Unknown');td(tr,new Date(d.lastSeen).toLocaleString('en-GB'));
  const select=el('select');select.dataset.device=key;select.setAttribute('aria-label','Display mode for '+d.name);
- for(const [v,label] of Object.entries(tvLabels)){const o=el('option',label);o.value=v;select.append(o);}
+ for(const [v,label] of Object.entries(tvLabels)){const o=el('option',label);o.value=v;if(tvSettings.dailyEnabled===false&&v.startsWith('daily')){o.disabled=true;o.textContent+=' (paused)';}select.append(o);}
  select.value=previous.get(key)||tvSettings.devices?.[key]?.mode||'auto';if(previous.has(key))select.dataset.edited='1';select.onchange=()=>select.dataset.edited='1';
  td(tr,select);const cell=td(tr,btn('Apply',()=>{delete select.dataset.edited;deviceChange(key,{mode:select.value},'Display setting saved.');}));
  cell.append(btn('Refresh TV',()=>deviceChange(key,{refresh:Date.now()},'Refresh requested. Online TVs check within five seconds.')));
+ const remove=btn('Remove TV',()=>{
+ if(!confirm('Remove '+name+' ('+login+') from the active list and pause this screen? You can restore it later.'))return;
+ deviceChange(key,{removed:true,mode:'auto',refresh:null},'TV removed. Use Removed TVs to restore it.');
+ });remove.className='removeTV';cell.append(remove);
  out.append(tr);total++;
  }
+ $('removedPanel').hidden=!removed;$('removedCount').textContent='Removed TVs ('+removed+')';
  $('screenStatus').textContent=demo?'Demo only. No live screens connected.':total+' registered screen'+(total===1?'':'s');
  }catch(e){if(g===generation)$('screenStatus').textContent=errorText(e);}
 }
