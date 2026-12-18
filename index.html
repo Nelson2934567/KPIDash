@@ -22,7 +22,7 @@
 .microlise .metric-value{min-width:30%;font-size:4.8cqw}.microlise .metric-name{font-size:1.95cqw}.microlise .metric-icon{width:3.6cqw;height:3.6cqw}.microlise .target{justify-content:center}.trend td[class*="grade-"]{font-weight:800}.trend td.grade-none{background:#e1e4e8!important;color:#5c646c!important}
 @media (min-width:701px), (orientation:landscape){.middle{grid-template-columns:minmax(0,28fr) minmax(0,49fr) minmax(0,23fr)}.middle .metric-main{gap:.65cqw;padding:.65cqw .7cqw}.stock .metric-icon{width:3.5cqw;height:3.5cqw}.stock .metric-name{font-size:1.95cqw}.stock .metric-value{font-size:3.15cqw;min-width:40%;padding:.65cqw .45cqw}.middle .target{font-size:1.24cqw}.middle .arrow{font-size:1.5cqw}.pick-main .metric-icon{width:3.5cqw;height:3.5cqw}.pick-main .metric-name{min-width:0;font-size:1.9cqw}.pick-number{font-size:1.95cqw}.pick-label{font-size:1.13cqw}.microlise .metric-main{flex-wrap:nowrap}.microlise .metric-name{font-size:1.75cqw;letter-spacing:-.04cqw}.microlise .metric-icon{width:3.15cqw;height:3.15cqw}.microlise .metric-value{padding:.5cqw .35cqw}.trend{font-size:1.28cqw}}
 @media (max-width:700px) and (orientation:portrait){.microlise .metric-icon{width:12cqw;height:12cqw}.microlise .metric-name{font-size:5.3cqw}.microlise .metric-value{font-size:8cqw;min-width:36%}}
-@media (min-width:701px), (orientation:landscape){.header h1{font-size:3.1cqw}.values{font-size:1.05cqw}.footer{gap:.65cqw}.footer #periodLabel{overflow:hidden;text-overflow:ellipsis;max-width:27%}}.tv-mode #rotationLabel{display:none}</style></head>
+@media (min-width:701px), (orientation:landscape){.header h1{font-size:3.1cqw}.values{font-size:1.05cqw}.footer{gap:.65cqw}.footer #periodLabel{overflow:hidden;text-overflow:ellipsis;max-width:27%}}.tv-mode #rotationLabel{display:none}</style><style>.board{position:relative}#bar{position:absolute;left:0;bottom:0;width:100%;height:.36cqw;background:#ced1d5;z-index:2}#fill{height:100%;background:var(--orange);transform-origin:left;transition:transform .19s linear}#feature:not([hidden]){display:grid;place-items:center;text-align:center;padding:3cqw 7cqw;background:#1c2024;color:white;min-height:0;overflow:auto;overflow-wrap:anywhere}#feature h2{font-size:4.1cqw;line-height:1.1;margin:0 auto 2cqw;max-width:80cqw}#feature h2:before{content:"★";display:block;font-size:5cqw;color:var(--orange);margin-bottom:1cqw}#feature[data-kind=urgent] h2:before{content:"!";color:#ffb392}#feature[data-kind=empty] h2:before{display:none}#feature p{font-size:2.55cqw;line-height:1.3;max-width:79cqw;margin:auto}#feature[data-kind=urgent]{background:#77232a}.footer #rotationLabel{white-space:nowrap}.footer{overflow:hidden}.footer #periodLabel{min-width:0;text-overflow:ellipsis;overflow:hidden}.footer #countdown{display:none}@media(prefers-reduced-motion:reduce){#fill{transition:none}}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <symbol id="i-drinks" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M8 8h8v8l4 9v31H4V25l4-9zM8 12h8M28 3h8v11l5 12v30H23V26l5-12zM28 8h8M48 13h8v8l4 9v26H44V30l4-9zM48 18h8"/></g></symbol>
@@ -41,7 +41,7 @@
 <div class="middle"><div class="panel stock" id="stockMetric"></div><section class="panel" aria-label="Pick errors"><div class="metric-main pick-main"><svg class="metric-icon" aria-hidden="true"><use href="#i-pick"/></svg><div class="metric-name"><span>Pick</span><span>Errors</span></div><div class="pick-table"><div class="pick-cell"><div class="pick-label">Errors</div><div class="pick-number" id="pickErrors">—</div></div><div class="pick-cell"><div class="pick-label">Volume</div><div class="pick-number" id="pickVolume">—</div></div><div class="pick-cell"><div class="pick-label">Error %</div><div class="pick-number" id="pickRate">—</div></div></div></div><div class="target"><span id="pickTarget">Target: —</span><span class="delta neutral" id="pickDelta">—</span></div></section><section class="panel microlise" aria-label="Microlise score"><div class="metric-main"><svg class="metric-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 35a19 19 0 1 1 38 0H5zM24 30l10-12M10 26l4 2M24 13v4M38 26l-4 2"/><circle cx="24" cy="30" r="2"/></svg><div class="metric-name"><span>Microlise</span><span>Score</span></div><div class="metric-value grade-none" id="microliseGrade">—</div></div><div class="target" id="microliseCaption">No score recorded</div></section></div>
 <div class="bottom"><section class="panel"><div class="section-title"><svg class="accent" aria-hidden="true"><use href="#i-trend"/></svg><span id="trendTitle">KPI Trend (Last 4 Days)</span></div><div class="trend-wrap"><table class="trend"><thead><tr id="trendHead"><th scope="col">KPI</th><th scope="col">W1</th><th scope="col">W2</th><th scope="col">W3</th><th scope="col">W4</th></tr></thead><tbody id="trendBody"></tbody></table></div></section><section class="panel"><div class="section-title"><svg aria-hidden="true"><use href="#i-message"/></svg>Key Messages</div><div class="messages" id="messages"></div></section></div>
 </div>
-<section class="extra-main" id="extraMain" hidden></section><footer class="footer"><div class="status" id="status" data-state="loading" role="status"><span class="status-dot"></span><span id="statusText">Starting dashboard…</span></div><span id="periodLabel"></span><span class="footer-spacer"></span><span id="publishedLabel">Published: —</span><span id="lastUpdated">Last synced: —</span><span id="rotationLabel"></span><span id="countdown">Refresh: 30s</span><button id="periodBtn" type="button">Switch period</button><button id="liveBtn" type="button" hidden>Return to live</button><button id="refreshBtn" type="button">Refresh</button><button id="signOutBtn" type="button" hidden>Sign out</button><button id="switchBtn" type="button">More KPIs</button><button id="fullBtn" type="button"><svg aria-hidden="true"><use href="#i-full"/></svg>Full screen</button></footer>
+<section id="feature" hidden><div><h2 id="featureName"></h2><p id="featureText"></p></div></section><div id="bar" hidden><div id="fill"></div></div><section class="extra-main" id="extraMain" hidden></section><footer class="footer"><div class="status" id="status" data-state="loading" role="status"><span class="status-dot"></span><span id="statusText">Starting dashboard…</span></div><span id="periodLabel"></span><span class="footer-spacer"></span><span id="publishedLabel">Published: —</span><span id="lastUpdated">Last synced: —</span><span id="rotationLabel"></span><span id="countdown">Refresh: 30s</span><button id="periodBtn" type="button">Switch period</button><button id="liveBtn" type="button" hidden>Return to live</button><button id="refreshBtn" type="button">Refresh</button><button id="signOutBtn" type="button" hidden>Sign out</button><button id="switchBtn" type="button">More KPIs</button><button id="fullBtn" type="button"><svg aria-hidden="true"><use href="#i-full"/></svg>Full screen</button></footer>
 </main></div>
 <div class="auth-overlay" id="authOverlay" hidden><form class="auth-box" id="authForm"><h2>Dashboard sign-in</h2><p>Sign in with the Firebase account authorised to view this board.</p><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><p id="authError" class="auth-error" role="alert"></p><button id="authSubmit" type="submit">Sign in</button><a class="preview-link" href="?demo=1">View example board (no login)</a></form></div>
 <script>
@@ -146,8 +146,8 @@ const longDate=s=>validDate(s)?new Date(s+'T12:00:00Z').toLocaleDateString('en-G
 function render(data){boardData=data;renderExtras(data);$('publishedLabel').textContent='Published: '+(typeof data.updatedAt==='number'?new Date(data.updatedAt).toLocaleString('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—');const c=data.current||{},v=values(c),t={};for(const k of ORDER)t[k]=pct(data.targets?.[k]);
   for(const k of ['drinksOtif','foodDot','foodOtif','stockLoss']){const m=METRICS[k],el=$('value-'+k);el.textContent=percent(v[k],m.dp);el.className='metric-value '+compare(v[k],t[k],m);$('target-'+k).textContent=targetText(t[k],m);delta($('delta-'+k),v[k],t[k],m);}
   $('pickErrors').textContent=integer(count(c.pickErrors));$('pickVolume').textContent=integer(count(c.pickVolume));$('pickRate').textContent=percent(v.pickErrorRate,2);$('pickRate').className='pick-number '+compare(v.pickErrorRate,t.pickErrorRate,METRICS.pickErrorRate)+'-text';$('pickTarget').textContent=targetText(t.pickErrorRate,METRICS.pickErrorRate);delta($('pickDelta'),v.pickErrorRate,t.pickErrorRate,METRICS.pickErrorRate);
-  const daily=data.reportingMode==='daily';const past=list(data.history).filter(x=>typeof x==='object'&&x!==null);const history=daily&&validDate(data.reportDate)?[-3,-2,-1].map(n=>{const label=shiftDate(data.reportDate,n);return {...(past.find(h=>h.label===label)||{}),label};}):past.slice(-3);while(history.length<3)history.unshift({});$('trendTitle').textContent=daily?'KPI Trend (Last 4 Days)':'KPI Trend (Last 4 Weeks)';const headers=$('trendHead').children;history.forEach((w,i)=>{headers[i+1].textContent=daily?dateLabel(w.label):w.label||'—';headers[i+1].title=w.label||'';});headers[4].textContent=daily?(dateLabel(data.reportDate)||'—'):data.currentWeek||'—';headers[4].title=daily?data.reportDate:'';const body=$('trendBody');body.replaceChildren();for(const k of ORDER){const m=METRICS[k],tr=document.createElement('tr');const label=document.createElement('td');label.textContent=m.label;tr.append(label);for(const h of history){const td=document.createElement('td');td.textContent=percent(historyValues(h)[k],m.dp);tr.append(td);}const latest=document.createElement('td');latest.textContent=percent(v[k],m.dp);latest.className='latest '+compare(v[k],t[k],m);tr.append(latest);body.append(tr);}
-  const g=grade(c.microlise);$('microliseGrade').textContent=g||'—';$('microliseGrade').className='metric-value '+gradeClass(g);$('microliseCaption').textContent=g?'Grade scale: A–D':'No score recorded';const gr=document.createElement('tr');const gl=document.createElement('td');gl.textContent='Microlise Score';gr.append(gl);for(const h of [...history,c]){const td=document.createElement('td');td.textContent=grade(h.microlise)||'—';td.className=gradeClass(h.microlise);gr.append(td);}body.append(gr);
+  const daily=data.reportingMode==='daily';const past=list(data.history).filter(x=>typeof x==='object'&&x!==null);const history=daily&&validDate(data.reportDate)?[-3,-2,-1].map(n=>{const label=shiftDate(data.reportDate,n);return {...(past.find(h=>h.label===label)||{}),label};}):past.slice(-3);while(history.length<3)history.unshift({});$('trendTitle').textContent=daily?'KPI Trend (Last 4 Days)':'KPI Trend (Last 4 Weeks)';const headers=$('trendHead').children;history.forEach((w,i)=>{headers[i+1].textContent=daily?dateLabel(w.label):w.label||'—';headers[i+1].title=w.label||'';});headers[4].textContent=daily?(dateLabel(data.reportDate)||'—'):data.currentWeek||'—';headers[4].title=daily?data.reportDate:'';const body=$('trendBody');body.replaceChildren();for(const k of ORDER){const m=METRICS[k],tr=document.createElement('tr');const label=document.createElement('td');label.textContent=m.label;tr.append(label);for(const h of history){const td=document.createElement('td');td.textContent=percent(historyValues(h)[k],m.dp);tr.append(td);}const latest=document.createElement('td');latest.textContent=percent(v[k],m.dp);const prev=historyValues(history[2])[k];if(prev!==null&&v[k]!==null){const move=Number(v[k].toFixed(m.dp))-Number(prev.toFixed(m.dp));const arrow=document.createElement('span');arrow.textContent=move>0?' ↑':move<0?' ↓':' →';arrow.style.color=!move?'#485260':(move>0)===m.higher?'#13622e':'#9c1b23';arrow.title='Compared with previous column';latest.append(arrow);}latest.className='latest '+compare(v[k],t[k],m);tr.append(latest);body.append(tr);}
+  const g=grade(c.microlise);$('microliseGrade').textContent=g||'—';$('microliseGrade').className='metric-value '+gradeClass(g);$('microliseCaption').textContent=g?'Grade scale: A–D':'No score recorded';const gr=document.createElement('tr');const gl=document.createElement('td');gl.textContent='Microlise Score';gr.append(gl);for(const h of [...history,c]){const td=document.createElement('td');td.textContent=grade(h.microlise)||'—';if(h===c&&grade(c.microlise)&&grade(history[2]?.microlise))td.textContent+=c.microlise<history[2].microlise?' ↑':c.microlise>history[2].microlise?' ↓':' →';td.className=gradeClass(h.microlise);gr.append(td);}body.append(gr);
   const messages=$('messages');messages.replaceChildren();const messageList=(typeof data.keyMessages==='string'?data.keyMessages.split(/\r?\n/):list(data.keyMessages)).map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim());if(messageList.length)for(const msg of messageList){const e=document.createElement('div');e.className='message';e.textContent=msg;messages.append(e);}
   renderScheduled(data);$('periodLabel').textContent=daily?(validDate(data.reportDate)?'Reporting date: '+longDate(data.reportDate):'Awaiting daily publication'):typeof data.period==='string'?data.period:'';
 }
@@ -178,15 +178,94 @@ function renderExtras(d){const root=$('extraMain');root.replaceChildren();for(co
 function showSecond(on){second=on;document.querySelector('.main').hidden=on;$('extraMain').hidden=!on;document.querySelector('.header h1').textContent=(periodMode==='daily'?'Daily':'Weekly')+(on?' Operational Performance':' Operations KPIs');$('switchBtn').textContent=on?'Core KPIs':'More KPIs';}
 function isDailyData(d){return !!d&&(d.reportingMode==='daily'||validDate(d.reportDate)||validDate(d.currentWeek));}
 function blankBoard(mode){return {reportingMode:mode,current:{},targets:{},history:[],keyMessages:['No '+mode+' figures published yet.'],period:'Awaiting weekly publication'};}
-function acceptData(d){const legacy=isDailyData(d);cachedBoards={weekly:legacy?blankBoard('weekly'):{...d,reportingMode:'weekly'},daily:legacy?{...d,reportingMode:'daily',reportDate:d.reportDate||d.currentWeek}:d.daily?{...d.daily,reportingMode:'daily',reportDate:d.daily.reportDate||d.daily.currentWeek}:blankBoard('daily')};if(!d.current&&!d.currentWeek&&!legacy)cachedBoards.weekly=blankBoard('weekly');if(!nextSwitch)nextSwitch=Date.now()+30000;renderSelected();}
-function renderSelected(){render(cachedBoards?.[periodMode]||blankBoard(periodMode));showSecond(second);updateRotation();}
-function updateRotation(){const x=$('rotationLabel');if(params.get('rotate')==='0'||!cachedBoards)x.textContent='';else x.textContent='Next: '+(periodMode==='weekly'?'Daily':'Weekly')+' '+Math.max(0,Math.ceil((nextSwitch-Date.now())/1000))+'s';}
-function switchPeriod(){periodMode=periodMode==='weekly'?'daily':'weekly';second=false;nextSwitch=Date.now()+30000;renderSelected();}
-function demoBoards(){const today=KPI2.day();return {...DEMO,reportingMode:'weekly',extra:extraDemo,extraTargets:targetDemo,daily:{...DEMO,reportingMode:'daily',reportDate:today,currentWeek:today,period:'Example daily figures',current:{...DEMO.current,drinksOtif:98.2,foodDot:97.3,foodOtif:98.1,stockLoss:.12,pickErrors:29,pickVolume:18000,microlise:'B'},history:DEMO.history.map((h,i)=>({...h,label:shiftDate(today,i-3)})),extra:extraDemo,extraTargets:targetDemo}};}
+let controls={},slide='weekly',manualExtra=false,started=0,cycleKey='',lastView='',polling=false;
+const labels={weekly:'Weekly',daily:'Daily',spot:'Recognition',urgent:'Announcement',empty:'Waiting',weeklyExtra:'Weekly extra',dailyExtra:'Daily extra'};
+const idKey='d'+deviceId.replace(/[^a-z0-9_-]/gi,'');
+const usable=d=>!!d&&([...Object.values(values(d.current||{})),count(d.current?.pickErrors),count(d.current?.pickVolume),grade(d.current?.microlise)].some(x=>x!=null));
+const hasExtra=d=>Object.values(d?.extra||{}).some(v=>number(v)!==null);
+function playlist(){
+ const a=[],s=controls.spot,mode=controls.devices?.[idKey]?.mode||'auto';
+ if(controls.alert?.text&&controls.alert.until>Date.now())return ['urgent'];
+ for(const p of ['weekly','daily'])if(usable(cachedBoards?.[p]))a.push(p);
+ if(s?.name&&s?.reason&&(!s.end||s.end>=KPI2.day()))a.push('spot');
+ if(mode==='weeklyExtra'||mode==='dailyExtra'){if(hasExtra(cachedBoards?.[mode.replace('Extra','')]))return [mode];}
+ if(a.includes(mode))return [mode];
+ if(params.get('rotate')==='0'&&mode==='auto')return [a.includes(params.get('period'))?params.get('period'):a[0]||'empty'];
+ return a.length?a:['empty'];
+}
+function duration(k){return 1000*Math.max(5,Math.min(600,Number(controls.times?.[k])||(k==='spot'?15:30)));}
+function drawSlide(){
+ const special=['spot','urgent','empty'].includes(slide);
+ const p=slide.replace('Extra','');periodMode=special?'weekly':p;
+ const d=cachedBoards?.[periodMode]||blankBoard(periodMode);
+ render(d);showSecond(!special&&(slide.endsWith('Extra')||manualExtra));
+ $('feature').hidden=!special;
+ if(special){
+ document.querySelector('.main').hidden=true;$('extraMain').hidden=true;
+ document.querySelector('.header h1').textContent=slide==='spot'?'Recognition Spotlight':slide==='urgent'?'Site Announcement':'Operations KPIs';
+ $('feature').dataset.kind=slide;
+ $('featureName').textContent=slide==='spot'?controls.spot.name:slide==='urgent'?'Important update':'Awaiting figures';
+ $('featureText').textContent=slide==='spot'?controls.spot.reason:slide==='urgent'?controls.alert.text:'No daily or weekly results published yet.';
+ $('periodLabel').textContent=slide==='urgent'?'Until '+new Date(controls.alert.until).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+ $('publishedLabel').textContent='';
+ }
+ $('switchBtn').hidden=special||slide.endsWith('Extra')||!hasExtra(d);
+ const view=second&&!special?periodMode+'Extra':slide;
+ if(lastView!==view){lastView=view;if(ready&&cachedBoards)void heartbeat(auth?.currentUser,authGeneration);}
+}
+function tick(force=false,advance=false){
+ if(!ready||!cachedBoards){$('bar').hidden=true;$('rotationLabel').textContent='';return;}
+ const a=playlist(),now=Date.now(),key=a.join('|')+JSON.stringify(controls.times||{});
+ if(!a.includes(slide)||key!==cycleKey){
+ slide=a.includes(slide)?slide:a[0];if(!cycleKey&&a.includes(params.get('period')))slide=params.get('period');
+ cycleKey=key;started=now;manualExtra=params.get('page')==='extra'&&hasExtra(cachedBoards[slide]);force=true;
+ }else if(a.length>1&&(advance||now-started>=duration(slide))){
+ slide=a[(a.indexOf(slide)+1)%a.length];started=now;manualExtra=false;force=true;
+ }
+ if(force)drawSlide();
+ const multi=a.length>1,ms=duration(slide),next=a[(a.indexOf(slide)+1)%a.length];
+ $('bar').hidden=!multi;$('periodBtn').hidden=!multi;
+ $('fill').style.transform='scaleX('+Math.min(1,Math.max(0,(now-started)/ms))+')';
+ $('rotationLabel').textContent=multi?'Next: '+labels[next]+' '+Math.ceil(Math.max(0,ms-now+started)/1000)+'s':'';
+}
+function applyControls(c){
+ controls=c||{};
+ const cmd=controls.devices?.[idKey]?.refresh;
+ if(cmd&&Date.now()-cmd<120000&&cmd>0){
+ try{const k='gxo-refresh-'+idKey;if(sessionStorage.getItem(k)!==String(cmd)){sessionStorage.setItem(k,String(cmd));location.reload();return;}}catch{}
+ }
+ tick(true);
+}
+function acceptData(d){
+ const legacy=isDailyData(d);cachedBoards={weekly:legacy?null:{...d,reportingMode:'weekly'},daily:legacy?{...d,reportingMode:'daily',reportDate:d.reportDate||d.currentWeek}:d.daily?{...d.daily,reportingMode:'daily',reportDate:d.daily.reportDate||d.daily.currentWeek}:null};
+ applyControls(d.tv||{});
+}
+function renderSelected(){if(cachedBoards)tick(true);else{cycleKey='';controls={};slide='weekly';lastView='';manualExtra=false;$('feature').hidden=true;showSecond(false);render({});$('bar').hidden=true;$('rotationLabel').textContent='';}}
+function toggleExtras(){if(!$('switchBtn').hidden&&cachedBoards){manualExtra=!manualExtra;drawSlide();}}
+async function pollTV(){
+ if(polling||inFlight||!ready||!cachedBoards||demoMode||!auth?.currentUser)return;
+ const g=authGeneration;polling=true;
+ try{const url=new URL('/'+CONFIG.databasePath+'/display/tv.json',CONFIG.databaseURL);url.searchParams.set('auth',await auth.currentUser.getIdToken());
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(4500),referrerPolicy:'no-referrer'});
+ if(!r.ok){if(g===authGeneration&&[401,403].includes(r.status)){clearLive();status('error','TV access denied');}return;}
+ const c=await r.json();if(g===authGeneration&&ready&&cachedBoards&&!inFlight&&JSON.stringify(c||{})!==JSON.stringify(controls))applyControls(c);
+ }catch{}finally{polling=false;}
+}
+function initTV(){
+ if(tvMode)document.body.classList.add('tv-mode');
+ $('switchBtn').onclick=toggleExtras;$('periodBtn').onclick=()=>tick(false,true);
+ setInterval(()=>tick(),200);setInterval(pollTV,5000);setInterval(()=>renderScheduled(boardData),10000);
+ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();if(k==='t')document.body.classList.toggle('tv-mode');if(k==='f')$('fullBtn').click();if(k==='n')toggleExtras();if(k==='p')tick(false,true);});
+}
+
+
+
+
+function demoBoards(){const today=KPI2.day();return {tv:{spot:{name:'The transport team',reason:'Thank you for covering two extra drinks routes and keeping deliveries on schedule.'}},...DEMO,reportingMode:'weekly',extra:extraDemo,extraTargets:targetDemo,daily:{...DEMO,reportingMode:'daily',reportDate:today,currentWeek:today,period:'Example daily figures',current:{...DEMO.current,drinksOtif:98.2,foodDot:97.3,foodOtif:98.1,stockLoss:.12,pickErrors:29,pickVolume:18000,microlise:'B'},history:DEMO.history.map((h,i)=>({...h,label:shiftDate(today,i-3)})),extra:extraDemo,extraTargets:targetDemo}};}
 
 function renderScheduled(d){const root=$('messages');root.replaceChildren();for(const msg of KPI2.messages(d)){const div=document.createElement('div');div.className='message';div.textContent=msg;root.append(div);}}
-async function heartbeat(user,g){if(!user||g!==authGeneration||demoMode)return;try{const u=new URL('/tvPresence/'+encodeURIComponent(user.uid)+'/'+encodeURIComponent(deviceId)+'.json',CONFIG.databaseURL);u.searchParams.set('auth',await user.getIdToken());if(g!==authGeneration)return;const r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:screenName,lastSeen:{'.sv':'timestamp'}}),signal:AbortSignal.timeout(8000),referrerPolicy:'no-referrer'});if(!r.ok)console.warn('Screen heartbeat unavailable; check V2 presence rules');}catch(e){console.warn('Screen heartbeat unavailable');}}
-function initTV(){if(tvMode)document.body.classList.add('tv-mode');$('switchBtn').onclick=()=>showSecond(!second);$('periodBtn').onclick=switchPeriod;if(params.get('page')==='extra')showSecond(true);setInterval(()=>{if(ready&&cachedBoards&&params.get('rotate')!=='0'&&Date.now()>=nextSwitch)switchPeriod();updateRotation();},250);setInterval(()=>renderScheduled(boardData),10000);document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key.toLowerCase()==='t')document.body.classList.toggle('tv-mode');if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='n')showSecond(!second);if(e.key.toLowerCase()==='p')switchPeriod();});}
+async function heartbeat(user,g){if(!user||g!==authGeneration||demoMode)return;try{const u=new URL('/tvPresence/'+encodeURIComponent(user.uid)+'/'+encodeURIComponent(deviceId)+'.json',CONFIG.databaseURL);u.searchParams.set('auth',await user.getIdToken());if(g!==authGeneration)return;const r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:screenName.slice(0,60)+' · '+(labels[lastView]||'Waiting'),lastSeen:{'.sv':'timestamp'}}),signal:AbortSignal.timeout(8000),referrerPolicy:'no-referrer'});if(!r.ok)console.warn('Screen heartbeat unavailable; check V2 presence rules');}catch(e){console.warn('Screen heartbeat unavailable');}}
+
 
 initTV();start().catch(e=>status('error','Startup failed: '+errorMessage(e)));
 </script>
